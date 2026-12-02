@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0" version="24.8.6">
+  <diagram name="第 1 页" id="aI0-xEkffp7aUhZ-14aF">
+    <mxGraphModel dx="1434" dy="755" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-1" value="/turtle_spawner" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="240" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;dashed=1;dashPattern=8 8;" edge="1" parent="1" source="YwNHVLFDCR1ZkLJbHFve-2" target="YwNHVLFDCR1ZkLJbHFve-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-2" value="turtlesim_node" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="325" y="90" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-3" value="server" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="354" y="60" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-4" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0;exitY=1;exitDx=0;exitDy=0;dashed=1;dashPattern=8 8;" edge="1" parent="1" source="YwNHVLFDCR1ZkLJbHFve-2" target="YwNHVLFDCR1ZkLJbHFve-1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="395" y="340" as="sourcePoint" />
+            <mxPoint x="445" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-6" value="&lt;div&gt;spawn service&lt;/div&gt;&lt;div&gt;生成烏龜的服務&lt;br&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="180" y="160" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-7" value="/turtle_remove" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="495" y="240" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-9" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=1;exitDx=0;exitDy=0;dashed=1;dashPattern=8 8;" edge="1" parent="1" source="YwNHVLFDCR1ZkLJbHFve-2" target="YwNHVLFDCR1ZkLJbHFve-7">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="353" y="160" as="sourcePoint" />
+            <mxPoint x="245" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-10" value="&lt;div&gt;remove service&lt;/div&gt;&lt;div&gt;刪除烏龜的服務&lt;br&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="495" y="160" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-11" value="client" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="565" y="210" width="50" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-12" value="client" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="185" y="210" width="50" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-14" value="/turtle_controller" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="320" y="350" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-19" value="&lt;div&gt;/turtle1/pose Topic&lt;/div&gt;&lt;div&gt;獲取主烏龜的座標&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="385" y="290" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-22" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="YwNHVLFDCR1ZkLJbHFve-1" target="YwNHVLFDCR1ZkLJbHFve-14">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="395" y="340" as="sourcePoint" />
+            <mxPoint x="445" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-23" value="&lt;div&gt;隨機生成的烏龜資訊&lt;/div&gt;&lt;div&gt;service-msg (單次)&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="140" y="335" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-25" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="YwNHVLFDCR1ZkLJbHFve-14" target="YwNHVLFDCR1ZkLJbHFve-7">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="395" y="340" as="sourcePoint" />
+            <mxPoint x="445" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-26" value="" style="endArrow=classic;html=1;rounded=0;entryX=0.408;entryY=0.986;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.423;exitY=-0.043;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="YwNHVLFDCR1ZkLJbHFve-14" target="YwNHVLFDCR1ZkLJbHFve-2">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="395" y="320" as="sourcePoint" />
+            <mxPoint x="445" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-31" value="&lt;div&gt;計算移動參數後&lt;/div&gt;&lt;div&gt;由桌布負責移動&lt;/div&gt;&lt;div&gt;(Topic)&lt;br&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="275" y="210" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="YwNHVLFDCR1ZkLJbHFve-32" value="&lt;div&gt;當烏龜停止後，&lt;/div&gt;&lt;div&gt;發送可刪除烏龜的提示&lt;/div&gt;&lt;div&gt;service-msg (單次)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="480" y="335" width="140" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
