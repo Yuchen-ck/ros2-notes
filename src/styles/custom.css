@@ -1,34 +1,221 @@
+/* ---- 色彩：取自主視覺的深海軍藍、光達青綠 ---- */
 :root {
   --sl-font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-  --sl-content-width: 52rem;
-  --sl-color-accent-low: #10283f;
-  --sl-color-accent: #2a6fb0;
-  --sl-color-accent-high: #b8d6f2;
+  --sl-font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "Microsoft JhengHei", monospace;
+  --sl-content-width: 54rem;
+  --sl-color-accent-low: #0c3138;
+  --sl-color-accent: #0f9488;
+  --sl-color-accent-high: #a7f3e6;
+  --sl-color-text-accent: #5eead4;
+  --sl-color-black: #0b1724;
+  --sl-color-gray-6: #101f2f;
+  --sl-color-gray-5: #22364a;
+  --sl-color-bg-nav: #091828;
+  --sl-color-bg-sidebar: #0d1b2a;
 }
 :root[data-theme="light"] {
-  --sl-color-accent-low: #d7e6f5;
-  --sl-color-accent: #1d5c99;
-  --sl-color-accent-high: #12375c;
+  --sl-color-accent-low: #d9f2ee;
+  --sl-color-accent: #0f766e;
+  --sl-color-accent-high: #134e4a;
+  --sl-color-text-accent: #0f766e;
+  --sl-color-black: #ffffff;
+  --sl-color-gray-6: #f3f7f9;
+  --sl-color-gray-5: #d6e0e7;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #f7fafb;
 }
+:root:not([data-has-sidebar]) {
+  --sl-content-width: 69rem;
+}
+
+/* ---- 滿版標題與主視覺 ---- */
+.content-panel:has(.page-band) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 2.5rem 2rem;
+  background: #091828;
+}
+.content-panel:has(.page-band) + .content-panel {
+  border-top: 0;
+}
+.content-panel:has(.hero-full) {
+  padding-top: 0;
+  overflow-x: clip;
+}
+[data-has-hero] main {
+  padding-top: 0;
+}
+
+/* ---- 內文 ---- */
 .sl-markdown-content {
   line-height: 1.8;
 }
-/* 筆記裡有上百行的完整程式碼，限制高度，在區塊內捲動 */
+.sl-markdown-content h2 {
+  font-size: 1.6rem;
+}
+.sl-markdown-content h3 {
+  font-size: 1.25rem;
+}
+.sl-markdown-content h4 {
+  font-size: 1.1rem;
+}
+.sl-markdown-content > h2:not(:first-child) {
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+.sl-markdown-content hr + h2:not(:first-child) {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+/* 筆記大量使用巢狀清單，縮小縮排，讓程式碼和圖有更多空間 */
+.sl-markdown-content :is(ul, ol) {
+  padding-inline-start: 1.35rem;
+}
+.sl-markdown-content li::marker {
+  color: var(--sl-color-text-accent);
+}
+
+/* ---- 程式碼 ---- */
 .expressive-code pre {
   max-height: 34rem;
   overflow: auto;
 }
-.sl-markdown-content img {
+
+/* ---- 圖片與圖表：填滿內容寬度，不左右滑 ---- */
+.sl-markdown-content :is(p, li) > img {
+  display: block;
+  width: 100%;
+  height: auto;
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 6px;
+  border-radius: 0.5rem;
 }
-/* 手機上讓寬圖可以左右滑，不要縮到看不清楚 */
-@media (max-width: 50rem) {
-  .sl-markdown-content .mermaid {
-    overflow-x: auto;
-    justify-content: flex-start;
-  }
-  .sl-markdown-content .mermaid svg[aria-roledescription^="flowchart"] {
-    min-width: 34rem;
+.sl-markdown-content pre.mermaid {
+  width: 100%;
+  margin-inline: 0;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  background: var(--sl-color-gray-6) !important;
+}
+.sl-markdown-content pre.mermaid svg {
+  display: block;
+  width: 100%;
+  max-width: 100% !important;
+  height: auto;
+  max-height: 34rem;
+  margin-inline: auto;
+}
+
+/* 圖表顏色跟著網站配色 */
+pre.mermaid svg :is(.node, .statediagram-state) :is(rect, circle:not(.state-start), polygon, path.basic, path.outer-path, .label-container),
+pre.mermaid svg .label-container.outer-path > path,
+pre.mermaid svg rect.actor {
+  fill: var(--sl-color-accent-low) !important;
+  stroke: var(--sl-color-text-accent) !important;
+  filter: none !important;
+}
+pre.mermaid svg .cluster rect {
+  fill: var(--sl-color-bg) !important;
+  stroke: var(--sl-color-gray-4) !important;
+}
+pre.mermaid svg :is(.nodeLabel, .cluster-label, .edgeLabel, .label, .actor, .messageText, .loopText, .labelText),
+pre.mermaid svg :is(.nodeLabel, .cluster-label, .edgeLabel) :is(p, span),
+pre.mermaid svg :is(text.actor, text.messageText, .loopText, .labelText) tspan {
+  color: var(--sl-color-white) !important;
+}
+pre.mermaid svg :is(text.actor, text.messageText, .loopText, .labelText, text.actor > tspan, .loopText > tspan) {
+  fill: var(--sl-color-white) !important;
+}
+pre.mermaid svg :is(.edgeLabel, .edgeLabel p, .labelBkg) {
+  background-color: var(--sl-color-gray-6) !important;
+}
+pre.mermaid svg :is(.edgeLabel rect, rect.labelBox, polygon.labelBox) {
+  fill: var(--sl-color-gray-6) !important;
+}
+pre.mermaid svg :is(polygon.labelBox, .loopLine) {
+  stroke: var(--sl-color-gray-3) !important;
+}
+pre.mermaid svg :is(.flowchart-link, .transition, .actor-line, .messageLine0, .messageLine1) {
+  stroke: var(--sl-color-gray-3) !important;
+}
+pre.mermaid svg circle.state-start,
+pre.mermaid svg .outer-path:not(.label-container) path[fill="none"] {
+  stroke: var(--sl-color-text-accent) !important;
+}
+pre.mermaid svg .outer-path:not(.label-container) > path:not([fill="none"]) {
+  fill: var(--sl-color-accent-low) !important;
+}
+pre.mermaid svg circle.state-start,
+pre.mermaid svg .outer-path:not(.label-container) > g > path:not([fill="none"]) {
+  fill: var(--sl-color-text-accent) !important;
+}
+pre.mermaid svg marker :is(path, circle, polygon) {
+  fill: var(--sl-color-gray-3) !important;
+  stroke: var(--sl-color-gray-3) !important;
+}
+
+/* ---- 學習歷程時間軸 ---- */
+.timeline > ul {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0 0 0 1.75rem;
+  border-inline-start: 2px solid var(--sl-color-gray-5);
+}
+.timeline > ul > li {
+  position: relative;
+  margin: 0 0 1.75rem;
+}
+.timeline > ul > li:last-child {
+  margin-bottom: 0;
+}
+.timeline > ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-1.75rem - 1px - 0.4375rem);
+  top: 0.5rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  border: 2px solid var(--sl-color-text-accent);
+  background: var(--sl-color-bg);
+}
+.timeline > ul > li:has(.stuck)::before {
+  border-color: #d97706;
+}
+.timeline > ul > li:has(.done)::before {
+  background: var(--sl-color-text-accent);
+}
+.timeline > ul > li strong:first-child {
+  margin-inline-end: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.timeline > ul > li img {
+  margin-top: 0.75rem;
+}
+.tl-tag {
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.tl-tag.stuck {
+  background: #fef3c7;
+  color: #78350f;
+}
+.tl-tag.done {
+  background: #ccfbf1;
+  color: #134e4a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

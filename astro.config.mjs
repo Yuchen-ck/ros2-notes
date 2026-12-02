@@ -18,6 +18,16 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: { root: { label: '繁體中文', lang: 'zh-TW' } },
       customCss: ['./src/styles/custom.css'],
+      components: {
+        Hero: './src/components/Hero.astro',
+        PageTitle: './src/components/PageTitle.astro',
+        Pagination: './src/components/Pagination.astro',
+      },
+      expressiveCode: {
+        // 拿掉終端機外框，省下每個指令區塊上方的空白
+        defaultProps: { frame: 'none' },
+        styleOverrides: { borderRadius: '0.5rem' },
+      },
       sidebar: [
         { label: '學習歷程', slug: 'journey' },
         { label: '入門', items: ['basics/getting-started', 'basics/python-node', 'basics/cpp-node', 'basics/commands'] },

@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import turtle from '../assets/home/turtle.png';
+import car from '../assets/home/rviz-car.png';
+import nav2 from '../assets/home/nav2.png';
+
+const topics = [
+	['入門', './basics/getting-started/', '環境設定、建立 package、Python 與 C++ 的第一個 node', 4],
+	['通訊機制', './communication/topics/', 'Topics、Services、Interfaces、Parameters、Launch Files', 5],
+	['Actions', './actions/overview/', '長時間任務、feedback、取消與 Goal Policy', 4],
+	['機器人建模', './modeling/tf/', 'TF、URDF、Xacro', 5],
+	['模擬與導航', './simulation/gazebo/', 'Gazebo、SLAM、Nav2', 2],
+	['進階主題', './advanced/lifecycle/', 'Lifecycle、Executor、Component', 7],
+	['專案實作', './projects/turtlesim/', 'Turtlesim 專案與 C++ 期末專案', 6],
+] as const;
+
+const works = [
+	[turtle, '用 Action 移動烏龜', '期末專案 Step 2', './projects/step-2/', '烏龜依指定速度畫出弧線'],
+	[car, '用 URDF 組出一台車', 'RViz 2 中的模型', './modeling/broadcast-urdf/', 'RViz 2 中的藍色車體與輪子'],
+	[nav2, 'Nav2 導航與代價地圖', 'TurtleBot3 模擬', './simulation/nav2/', 'RViz 2 中的代價地圖'],
+] as const;
+---
+
+<section aria-labelledby="order">
+	<h2 id="order">閱讀順序</h2>
+	<ol class="topics">
+		{
+			topics.map(([name, href, desc, n], i) => (
+				<li>
+					<a href={href}>
+						<span class="num" aria-hidden="true">{i + 1}</span>
+						<span class="name">{name}</span>
+						<span class="desc">{desc}</span>
+						<span class="count">{n} 頁</span>
+					</a>
+				</li>
+			))
+		}
+	</ol>
+</section>
+
+<section aria-labelledby="works">
+	<h2 id="works">做出來的成果</h2>
+	<ul class="works">
+		{
+			works.map(([src, name, sub, href, alt]) => (
+				<li>
+					<a href={href}>
+						<Image src={src} alt={alt} widths={[480, 900]} sizes="(max-width: 50rem) 100vw, 33vw" />
+						<span class="cap">
+							<strong>{name}</strong>
+							<span>{sub}</span>
+						</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<section aria-labelledby="env" class="env">
+	<h2 id="env">筆記使用的環境</h2>
+	<p>Ubuntu 22.04、ROS 2 Humble、Gazebo Classic。其他版本的指令可能不同。</p>
+	<p>找特定主題可以用上方的搜尋，例如 <code>create_publisher</code>、<code>goal_handle</code> 或「慣性」。</p>
+</section>
+
+<style>
+	section {
+		margin-top: 4rem;
+	}
+	h2 {
+		margin: 0 0 1.25rem;
+		font-size: 1.6rem;
+	}
+	ol,
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 1rem;
+	}
+	li {
+		margin: 0;
+	}
+	/* 桌面：上排 4 張、下排 3 張，七張剛好填滿 */
+	.topics {
+		grid-template-columns: repeat(12, 1fr);
+	}
+	.topics li {
+		grid-column: span 3;
+	}
+	.topics li:nth-child(n + 5) {
+		grid-column: span 4;
+	}
+	.topics a {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		grid-template-rows: auto 1fr;
+		gap: 0.35rem 0.75rem;
+		height: 100%;
+		padding: 1.25rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+		text-decoration: none;
+		transition: border-color 0.2s, background-color 0.2s;
+	}
+	.topics a:hover {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+	}
+	.num {
+		font-weight: 700;
+		font-size: 1.15rem;
+		color: var(--sl-color-text-accent);
+		font-variant-numeric: tabular-nums;
+	}
+	.name {
+		font-weight: 700;
+		font-size: 1.15rem;
+	}
+	.count {
+		grid-column: 3;
+		grid-row: 1;
+		align-self: center;
+		font-size: 0.85rem;
+		color: var(--sl-color-gray-2);
+	}
+	.desc {
+		grid-column: 2 / -1;
+		font-size: 0.95rem;
+		line-height: 1.65;
+		color: var(--sl-color-gray-2);
+	}
+	.works {
+		grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+	}
+	.works a {
+		display: block;
+		height: 100%;
+		overflow: hidden;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+		text-decoration: none;
+		transition: border-color 0.2s;
+	}
+	.works a:hover {
+		border-color: var(--sl-color-accent);
+	}
+	.works img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border: 0;
+		border-radius: 0;
+		transition: filter 0.2s;
+	}
+	.works a:hover img {
+		filter: brightness(1.12);
+	}
+	.cap {
+		display: grid;
+		padding: 0.9rem 1.1rem 1rem;
+	}
+	.cap strong {
+		color: var(--sl-color-white);
+		font-size: 1.1rem;
+	}
+	.cap span {
+		font-size: 0.9rem;
+		color: var(--sl-color-gray-2);
+	}
+	.env {
+		margin-bottom: 1rem;
+	}
+	.env p {
+		margin: 0.5rem 0 0;
+	}
+	@media (max-width: 64rem) {
+		.topics li,
+		.topics li:nth-child(n + 5) {
+			grid-column: span 6;
+		}
+		.topics li:last-child {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (max-width: 40rem) {
+		.topics li,
+		.topics li:nth-child(n + 5) {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

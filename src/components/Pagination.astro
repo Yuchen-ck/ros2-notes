@@ -1,0 +1,75 @@
+---
+// 精簡的前後頁導覽：單行文字連結
+import { Icon } from '@astrojs/starlight/components';
+
+const { prev, next } = Astro.locals.starlightRoute.pagination;
+---
+
+<nav class="pager print:hidden" aria-label="前後頁">
+	{
+		prev && (
+			<a href={prev.href} rel="prev">
+				<Icon name="left-arrow" size="1rem" />
+				<span class="sr-only">前一則：</span>
+				<span class="label">{prev.label}</span>
+			</a>
+		)
+	}
+	{
+		next && (
+			<a href={next.href} rel="next">
+				<span class="sr-only">下一則：</span>
+				<span class="label">{next.label}</span>
+				<Icon name="right-arrow" size="1rem" />
+			</a>
+		)
+	}
+</nav>
+
+<!-- 手機上把橫向流程圖改成直向，不用左右滑。必須在 mermaid 繪圖之前執行 -->
+<script is:inline>
+	if (matchMedia('(max-width: 50rem)').matches) {
+		document.querySelectorAll('pre.mermaid').forEach((el) => {
+			el.textContent = el.textContent.replace(/^(\s*flowchart) LR/, '$1 TB');
+		});
+	}
+</script>
+
+<style>
+	.pager {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		padding-top: 0.25rem;
+	}
+	.pager:empty {
+		display: none;
+	}
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-width: 0;
+		min-height: 2.75rem;
+		font-size: 0.875rem;
+		text-decoration: none;
+		color: var(--sl-color-gray-2);
+		transition: color 0.2s;
+	}
+	a:hover {
+		color: var(--sl-color-text-accent);
+	}
+	[rel='next'] {
+		margin-inline-start: auto;
+		text-align: end;
+	}
+	.label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	a :global(svg) {
+		flex-shrink: 0;
+	}
+</style>
