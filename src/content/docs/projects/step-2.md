@@ -14,7 +14,7 @@ description: "自定義 Action interface 並移動烏龜"
 
 ### 1. 自定義Action Interface
 
-- 乾，從來沒成功過….(0107再試看看)
+- 先前的嘗試都沒有成功，01/07 重新嘗試。
 1. 創一個新的資料夾
     
     ```bash
@@ -772,6 +772,6 @@ description: "自定義 Action interface 並移動烏龜"
     
     ```
     
-    - 執行畫面(0107: 搞了一整天…)
+    - 執行畫面(01/07：花了一整天完成)
         
         ![送出 MoveTurtle goal 後，烏龜依指定速度畫出弧線](../../../assets/projects/step-2/turtle-moving.png)

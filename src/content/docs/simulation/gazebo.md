@@ -109,7 +109,7 @@ description: "慣性、碰撞、plugin，以及把手臂裝上車"
     - `spawn_entity.py` node
     - 帶設定檔的 RViz 2
 
-- 正確解答: 12/2寫超級久，GPT不可鬧
+- 正確解答（12/02：這份作業花了很久，不能完全依賴 GPT）
     
     ```xml
     <launch>

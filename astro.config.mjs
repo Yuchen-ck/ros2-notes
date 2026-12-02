@@ -17,6 +17,8 @@ export default defineConfig({
       description: '從環境設定到 Action、Lifecycle、Component 的 ROS 2 Humble 中文學習筆記',
       defaultLocale: 'root',
       locales: { root: { label: '繁體中文', lang: 'zh-TW' } },
+      social: [{ icon: 'github', label: 'Yuchen 的 GitHub', href: 'https://github.com/Yuchen-ck' }],
+      head: [{ tag: 'meta', attrs: { name: 'author', content: 'Yuchen' } }],
       customCss: ['./src/styles/custom.css'],
       components: {
         Hero: './src/components/Hero.astro',

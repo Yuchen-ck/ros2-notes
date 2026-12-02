@@ -22,6 +22,10 @@ const { title = data.title, tagline, actions = [] } = data.hero ?? {};
 	<div class="hero-inner">
 		<h1 id="_top" data-page-title>{title}</h1>
 		<p class="lead">{tagline}</p>
+		<p class="byline">
+			<span>作者 Yuchen</span>
+			<a href="https://github.com/Yuchen-ck"><Icon name="github" size="1.1rem" />Yuchen-ck</a>
+		</p>
 		<div class="actions">
 			{
 				actions.map(({ link, text, variant, icon }) => (
@@ -91,11 +95,34 @@ const { title = data.title, tagline, actions = [] } = data.hero ?? {};
 		line-height: 1.75;
 		color: #d4e3ee;
 	}
+	.byline {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 1rem;
+		margin: 0.75rem 0 0;
+		color: #d4e3ee;
+	}
+	.byline a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 2.75rem;
+		color: #5eead4;
+		text-underline-offset: 0.2em;
+	}
+	.byline a:hover {
+		color: #fff;
+	}
+	.byline a:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 3px;
+	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.75rem;
-		margin-top: 2rem;
+		margin-top: 1.25rem;
 	}
 	.btn {
 		display: inline-flex;

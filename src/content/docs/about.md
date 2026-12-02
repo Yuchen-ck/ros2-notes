@@ -5,6 +5,10 @@ description: 筆記來源、致謝與使用提醒
 
 這是我學 ROS 2 時寫在 Notion 的筆記，整理後放到網路上，希望對同樣在學的人有幫助。
 
+## 作者
+
+Yuchen，GitHub：[Yuchen-ck](https://github.com/Yuchen-ck)。網站原始碼在 [ros2-notes](https://github.com/Yuchen-ck/ros2-notes)。
+
 ## 參考來源
 
 - Robotics Back-End 在 Udemy 上的 ROS 2 系列課程。筆記的學習順序與部分範例題目跟著課程走。
